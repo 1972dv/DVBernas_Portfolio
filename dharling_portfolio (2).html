@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dharling Vain Bernas | Customer & Operations Support Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #0d7377;
+    --teal-light: #14a9ad;
+    --teal-pale: #e8f7f7;
+    --cream: #faf8f5;
+    --dark: #12232e;
+    --gray: #5a6a72;
+    --accent: #e8534a;
+    --border: #d4e8e8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(250,248,245,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 2.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .nav-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem; color: var(--teal);
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem; font-weight: 500; color: var(--gray);
+    text-decoration: none; letter-spacing: .04em; text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 70px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5rem 3rem 5rem 6rem;
+    position: relative; z-index: 2;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: var(--teal-pale); color: var(--teal);
+    font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+    padding: .4rem 1rem; border-radius: 2rem; margin-bottom: 1.5rem;
+    width: fit-content;
+    animation: fadeUp .6s ease both;
+  }
+  .hero-tag::before { content: '✦'; font-size: .6rem; }
+  .hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    line-height: 1.1; color: var(--dark);
+    margin-bottom: 1rem;
+    animation: fadeUp .7s ease .1s both;
+  }
+  .hero-name em { color: var(--teal); font-style: italic; }
+  .hero-sub {
+    font-size: 1.05rem; color: var(--gray); max-width: 420px;
+    margin-bottom: 2.5rem; font-weight: 300; line-height: 1.7;
+    animation: fadeUp .7s ease .2s both;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp .7s ease .3s both;
+  }
+  .btn {
+    padding: .85rem 2rem; border-radius: .35rem; font-size: .9rem;
+    font-weight: 600; cursor: pointer; text-decoration: none;
+    transition: all .2s; border: 2px solid transparent; display: inline-block;
+  }
+  .btn-primary { background: var(--teal); color: white; }
+  .btn-primary:hover { background: var(--teal-light); transform: translateY(-2px); }
+  .btn-outline { border-color: var(--teal); color: var(--teal); background: transparent; }
+  .btn-outline:hover { background: var(--teal-pale); transform: translateY(-2px); }
+
+  .hero-right {
+    background: var(--teal);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    padding: 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-right::before {
+    content: '';
+    position: absolute; top: -80px; right: -80px;
+    width: 320px; height: 320px;
+    background: rgba(255,255,255,.06); border-radius: 50%;
+  }
+  .hero-right::after {
+    content: '';
+    position: absolute; bottom: -60px; left: -60px;
+    width: 240px; height: 240px;
+    background: rgba(255,255,255,.04); border-radius: 50%;
+  }
+  .stats-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+    position: relative; z-index: 2;
+    animation: fadeUp .8s ease .3s both;
+  }
+  .stat-card {
+    background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+    border-radius: .75rem; padding: 1.5rem; text-align: center;
+    backdrop-filter: blur(8px);
+    transition: transform .2s;
+  }
+  .stat-card:hover { transform: translateY(-4px); }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.4rem; color: white; line-height: 1;
+    margin-bottom: .3rem;
+  }
+  .stat-label { font-size: .78rem; color: rgba(255,255,255,.75); font-weight: 500; letter-spacing: .03em; }
+
+  /* SECTIONS */
+  section { padding: 6rem 6rem; }
+  .section-label {
+    font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--teal); margin-bottom: .75rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem); color: var(--dark);
+    margin-bottom: 1rem; line-height: 1.2;
+  }
+  .section-sub { font-size: 1rem; color: var(--gray); max-width: 560px; font-weight: 300; }
+
+  /* ABOUT */
+  .about { background: white; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 5rem; align-items: center; margin-top: 3rem; }
+  .about-visual {
+    background: var(--teal-pale);
+    border-radius: 1rem;
+    padding: 2.5rem;
+    border: 1px solid var(--border);
+  }
+  .about-quote {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem; color: var(--teal); line-height: 1.5;
+    font-style: italic; margin-bottom: 1.5rem;
+  }
+  .about-quote::before { content: '"'; font-size: 3rem; line-height: 0; vertical-align: -.4em; color: var(--teal-light); margin-right: .2rem; }
+  .about-sig { font-size: .85rem; color: var(--gray); font-weight: 500; }
+  .about-text p { color: var(--gray); font-weight: 300; line-height: 1.8; margin-bottom: 1.2rem; }
+  .about-text p strong { color: var(--dark); font-weight: 600; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
+  .pill {
+    background: var(--teal-pale); color: var(--teal);
+    font-size: .78rem; font-weight: 600; padding: .35rem .9rem;
+    border-radius: 2rem; border: 1px solid var(--border);
+  }
+
+  /* EXPERIENCE */
+  .experience { background: var(--cream); }
+  .exp-grid { margin-top: 3rem; display: flex; flex-direction: column; gap: 2rem; }
+  .exp-card {
+    background: white; border: 1px solid var(--border);
+    border-radius: 1rem; padding: 2rem 2.5rem;
+    display: grid; grid-template-columns: auto 1fr; gap: 2rem;
+    transition: box-shadow .2s, transform .2s;
+    position: relative; overflow: hidden;
+  }
+  .exp-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 4px; background: var(--teal);
+    border-radius: 4px 0 0 4px;
+  }
+  .exp-card:hover { box-shadow: 0 8px 32px rgba(13,115,119,.12); transform: translateY(-2px); }
+  .exp-icon {
+    width: 52px; height: 52px; border-radius: .75rem;
+    background: var(--teal-pale); display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; flex-shrink: 0;
+  }
+  .exp-company { font-size: .8rem; font-weight: 600; color: var(--teal); text-transform: uppercase; letter-spacing: .05em; margin-bottom: .25rem; }
+  .exp-title { font-family: 'DM Serif Display', serif; font-size: 1.2rem; color: var(--dark); margin-bottom: .25rem; }
+  .exp-date { font-size: .8rem; color: var(--gray); margin-bottom: 1rem; }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+  .exp-bullets li {
+    font-size: .88rem; color: var(--gray); padding-left: 1.2rem; position: relative; font-weight: 300; line-height: 1.6;
+  }
+  .exp-bullets li::before { content: '→'; position: absolute; left: 0; color: var(--teal); font-size: .8rem; }
+
+  /* SKILLS */
+  .skills { background: white; }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .skill-card {
+    border: 1px solid var(--border); border-radius: 1rem; padding: 1.75rem;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .skill-card:hover { border-color: var(--teal-light); box-shadow: 0 4px 20px rgba(13,115,119,.08); }
+  .skill-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+  .skill-title { font-weight: 600; color: var(--dark); margin-bottom: .5rem; font-size: .95rem; }
+  .skill-list { font-size: .83rem; color: var(--gray); line-height: 1.8; font-weight: 300; }
+
+  /* ACHIEVEMENTS */
+  .achievements { background: var(--teal); position: relative; overflow: hidden; }
+  .achievements::before {
+    content: ''; position: absolute;
+    top: -100px; right: -100px; width: 400px; height: 400px;
+    background: rgba(255,255,255,.04); border-radius: 50%;
+  }
+  .achievements .section-label { color: rgba(255,255,255,.6); }
+  .achievements .section-title { color: white; }
+  .ach-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 3rem; position: relative; z-index: 2; }
+  .ach-card {
+    background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15);
+    border-radius: 1rem; padding: 2rem; text-align: center;
+    backdrop-filter: blur(8px); transition: transform .2s;
+  }
+  .ach-card:hover { transform: translateY(-4px); }
+  .ach-num { font-family: 'DM Serif Display', serif; font-size: 2.8rem; color: white; line-height: 1; }
+  .ach-desc { font-size: .83rem; color: rgba(255,255,255,.75); margin-top: .5rem; font-weight: 300; line-height: 1.5; }
+
+  /* TOOLS */
+  .tools { background: var(--cream); }
+  .tools-grid { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.5rem; }
+  .tool-chip {
+    background: white; border: 1px solid var(--border);
+    padding: .5rem 1.1rem; border-radius: .4rem;
+    font-size: .83rem; font-weight: 500; color: var(--dark);
+    transition: all .2s;
+  }
+  .tool-chip:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-pale); }
+  .tool-category { width: 100%; font-size: .75rem; font-weight: 600; color: var(--teal); text-transform: uppercase; letter-spacing: .08em; margin-top: 1rem; margin-bottom: .25rem; }
+  .tool-category:first-child { margin-top: 0; }
+
+  /* CONTACT */
+  .contact { background: white; text-align: center; }
+  .contact .section-title { margin-bottom: 1rem; }
+  .contact .section-sub { margin: 0 auto 2.5rem; }
+  .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: .6rem;
+    padding: .85rem 1.75rem; border-radius: .5rem;
+    font-size: .9rem; font-weight: 500; text-decoration: none;
+    border: 1.5px solid var(--border); color: var(--dark);
+    transition: all .2s;
+  }
+  .contact-link:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-pale); }
+  .contact-link span { font-size: 1.1rem; }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark); color: rgba(255,255,255,.5);
+    text-align: center; padding: 1.75rem; font-size: .82rem;
+  }
+  footer strong { color: white; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 5rem 2rem 3rem; }
+    .hero-right { padding: 3rem 2rem; }
+    section { padding: 4rem 2rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .exp-card { grid-template-columns: 1fr; }
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-name">Dharling Vain Bernas</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-tag">Available for Remote Roles · Fast Learner · PST-Flexible</div>
+    <h1 class="hero-name">Customer & Operations<br><em>Support Specialist</em></h1>
+    <p class="hero-sub">Versatile remote support professional with 3+ years across wellness & phlebotomy services, fitness coaching, and social media businesses — bringing empathy, operational precision, and fast adaptability to every role.</p>
+    <div class="hero-cta">
+      <a href="#experience" class="btn btn-primary">View Experience</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num">98%</div>
+        <div class="stat-label">Response Compliance Rate</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">90%+</div>
+        <div class="stat-label">Same-Shift Resolution Rate</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">100+</div>
+        <div class="stat-label">Tickets Handled Daily</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">3+</div>
+        <div class="stat-label">Years Across Multiple Industries</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about reveal" id="about">
+  <div class="section-label">About Me</div>
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="about-quote">Every industry I've stepped into, I've adapted quickly, learned fast, and delivered — from phlebotomy scheduling to gym member retention to social media support.</div>
+      <div class="about-sig">— Dharling Vain L. Bernas</div>
+    </div>
+    <div class="about-text">
+      <p>I'm a remote customer and operations support specialist based in Bukidnon, Philippines, with 3+ years of experience across <strong>multiple industries</strong> — including a wellness company offering phlebotomy services, a fitness coaching business, and a social media engagement platform. Each role has been different, and that's exactly what makes me stronger.</p>
+      <p>I'm a <strong>fast learner who adapts quickly</strong> to new tools, workflows, and industries. Within the wellness and phlebotomy space, I coordinated medical appointment scheduling, tracked and flagged missing lab results, and handled urgent member concerns via email and chat. In fitness operations, I managed member lifecycles, CRM records, and retention campaigns. In social media support, I maintained inbox management and client coordination across time zones.</p>
+      <p>What stays consistent across all of it: <strong>high response compliance, zero dropped follow-ups, and a calm, empathetic presence</strong> in every member or client interaction.</p>
+      <div class="pill-row">
+        <span class="pill">Phlebotomy & Medical Scheduling</span>
+        <span class="pill">Lab Result Tracking</span>
+        <span class="pill">Member & Client Support</span>
+        <span class="pill">Email & Chat Communication</span>
+        <span class="pill">Fast Learner</span>
+        <span class="pill">Multi-Industry Experience</span>
+        <span class="pill">Remote-First</span>
+        <span class="pill">PST Available</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience reveal" id="experience">
+  <div class="section-label">Work Experience</div>
+  <div class="section-title">Experience Across Wellness, Fitness & Digital Services</div>
+  <div class="exp-grid">
+
+    <div class="exp-card">
+      <div class="exp-icon">🩺</div>
+      <div>
+        <div class="exp-company">Wellness Company (Outsourced) · Remote</div>
+        <div class="exp-title">Concierge & Operations VA</div>
+        <div class="exp-date">Sep 2024 – Nov 2025</div>
+        <ul class="exp-bullets">
+          <li>Served as the concierge-level first point of contact for members via email and chat, handling urgent inquiries with empathy and accuracy</li>
+          <li>Coordinated phlebotomy appointment scheduling — accurate booking, timely confirmations, and proactive schedule updates</li>
+          <li>Tracked lab and diagnostic results, identified missing results, and flagged incomplete cases to the appropriate team for timely completion</li>
+          <li>Monitored outstanding member results and followed up proactively to ensure no case was left unresolved</li>
+          <li>Escalated complex issues with detailed documentation and followed through to full resolution</li>
+          <li>Coordinated with back-end and operations teams to ensure accurate service delivery and timely member updates</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-icon">💬</div>
+      <div>
+        <div class="exp-company">SocialPlug · Remote</div>
+        <div class="exp-title">Customer Support Agent & Administrative Assistant</div>
+        <div class="exp-date">Jun 2025 – Apr 2026</div>
+        <ul class="exp-bullets">
+          <li>Managed high-volume client communications via email and live chat with under-24-hour resolution times</li>
+          <li>Tracked and managed support tickets end-to-end, flagging priority issues and escalating with full documentation</li>
+          <li>Maintained accurate CRM records, billing information, and client files ensuring data integrity</li>
+          <li>Proactively identified recurring issues and reported findings to leadership for continuous service improvement</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-icon">🏃</div>
+      <div>
+        <div class="exp-company">Fit Body Boot Camp · Remote (International Clients)</div>
+        <div class="exp-title">Operations VA & Member Support Coordinator</div>
+        <div class="exp-date">Feb 2023 – Jun 2025</div>
+        <ul class="exp-bullets">
+          <li>Managed member communications via email and SMS with 95%+ follow-up compliance</li>
+          <li>Coordinated scheduling, onboarding confirmations, and timed reminders — reducing missed appointments</li>
+          <li>Monitored member engagement and conducted proactive outreach to inactive members</li>
+          <li>Maintained accurate CRM records (GoHighLevel) with real-time updates within 24-hour standards</li>
+          <li>Escalated 100% of urgent issues with full written documentation and end-to-end resolution tracking</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills reveal" id="skills">
+  <div class="section-label">Core Skills</div>
+  <div class="section-title">What I Bring to Every Role</div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">💬</div>
+      <div class="skill-title">Member & Patient Communication</div>
+      <div class="skill-list">Email & live chat support · Empathetic tone · Urgent inquiry handling · Clear and professional correspondence · High-volume inbox management</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🧪</div>
+      <div class="skill-title">Lab & Scheduling Coordination</div>
+      <div class="skill-list">Phlebotomy appointment scheduling · Lab result tracking · Missing result flagging · Follow-up and escalation</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🎫</div>
+      <div class="skill-title">Ticket Management</div>
+      <div class="skill-list">Zendesk-familiar · High-volume ticket handling · Priority triage · Same-shift resolution · Detailed escalation notes</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📋</div>
+      <div class="skill-title">Documentation & Records</div>
+      <div class="skill-list">CRM data accuracy · Confidential record handling · SOP creation · Report preparation · ISO-standard file management</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🤝</div>
+      <div class="skill-title">Cross-Team Coordination</div>
+      <div class="skill-list">Liaising with clinical and ops teams · Vendor coordination · Internal escalation workflows · Async remote collaboration</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🚀</div>
+      <div class="skill-title">Fast Learner & Adaptability</div>
+      <div class="skill-list">Quickly adapts to new tools, workflows & industries · Independently onboards onto platforms · Thrives in new environments without hand-holding · Multi-industry background across healthcare, fitness & digital services</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">⚡</div>
+      <div class="skill-title">Speed & Accuracy</div>
+      <div class="skill-list">98%+ response compliance · 90%+ same-shift resolution · 80–100+ tickets/day · Zero missed follow-ups</div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="achievements reveal">
+  <div class="section-label">By the Numbers</div>
+  <div class="section-title" style="color:white">Measurable Impact</div>
+  <div class="ach-grid">
+    <div class="ach-card">
+      <div class="ach-num">98%</div>
+      <div class="ach-desc">Response compliance maintained across all patient communication channels</div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-num">90%+</div>
+      <div class="ach-desc">Tickets resolved within the same shift without escalation</div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-num">95%</div>
+      <div class="ach-desc">Follow-up compliance on member scheduling and campaign outreach</div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-num">100%</div>
+      <div class="ach-desc">Urgent issues escalated with full documentation and tracked to resolution</div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="tools reveal">
+  <div class="section-label">Tools & Technology</div>
+  <div class="section-title">Tech Stack</div>
+  <div class="tools-grid">
+    <div class="tool-category">Ticketing & CRM</div>
+    <span class="tool-chip">Zendesk (familiar)</span>
+    <span class="tool-chip">GoHighLevel</span>
+    <span class="tool-chip">CRM Platforms</span>
+
+    <div class="tool-category">Communication</div>
+    <span class="tool-chip">Gmail</span>
+    <span class="tool-chip">Outlook</span>
+    <span class="tool-chip">Live Chat</span>
+    <span class="tool-chip">SMS / Text</span>
+
+    <div class="tool-category">Microsoft Office</div>
+    <span class="tool-chip">Word</span>
+    <span class="tool-chip">Excel</span>
+    <span class="tool-chip">Outlook</span>
+    <span class="tool-chip">PowerPoint</span>
+    <span class="tool-chip">Teams</span>
+
+    <div class="tool-category">Project & Task Management</div>
+    <span class="tool-chip">Notion</span>
+    <span class="tool-chip">Trello</span>
+    <span class="tool-chip">Slack</span>
+    <span class="tool-chip">Microsoft Planner</span>
+
+    <div class="tool-category">Google Workspace</div>
+    <span class="tool-chip">Gmail</span>
+    <span class="tool-chip">Docs</span>
+    <span class="tool-chip">Sheets</span>
+    <span class="tool-chip">Calendar</span>
+    <span class="tool-chip">Drive</span>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact reveal" id="contact">
+  <div class="section-label">Get in Touch</div>
+  <div class="section-title">Let's Work Together</div>
+  <p class="section-sub">I'm actively looking for full-time remote roles in patient experience and healthcare support. Available on PST and open to global time zones.</p>
+  <div class="contact-links">
+    <a href="mailto:dvbernas.13@gmail.com" class="contact-link">
+      <span>✉️</span> dvbernas.13@gmail.com
+    </a>
+    <a href="tel:+639947859436" class="contact-link">
+      <span>📱</span> +63 994 785 9436
+    </a>
+    <a href="https://www.linkedin.com/in/dharling-vain-bernas-120144379/" target="_blank" class="contact-link">
+      <span>💼</span> LinkedIn Profile
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Dharling Vain L. Bernas</strong> · Customer & Operations Support Specialist · Bukidnon, Philippines · Remote
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+
+</body>
+</html>
